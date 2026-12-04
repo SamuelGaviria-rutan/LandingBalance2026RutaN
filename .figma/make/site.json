@@ -1,10 +1,1 @@
-{
-  "description": "Explora el balance 2026 de Ruta N en una landing de lectura por capítulos que presenta sus avances, retos e impacto en innovación, talento y emprendimiento.",
-  "robots": {
-    "index": false
-  },
-  "accessibility": {
-    "addBypassLinks": false,
-    "ignoreReducedMotion": false
-  }
-}
+{}
