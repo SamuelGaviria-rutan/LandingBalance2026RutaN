@@ -1,6 +1,6 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 
 gsap.registerPlugin(useGSAP);
 
@@ -13,6 +13,7 @@ type Chapter = {
   title: string;
   intro: string;
   bannerImage: string;
+  bannerFocus?: string;
   placeholderImage: string;
   theme: "aqua" | "lime" | "forest" | "black" | "yellow";
   lead: string;
@@ -28,7 +29,7 @@ export const balanceData = {
     {
       id: "efecto-ruta-n",
       number: "01",
-      name: "El efecto Ruta N Medellín",
+      name: "El efecto Ruta N Medellín",
       navLabel: "Efecto Ruta N",
       kicker: "Una ciudad que conecta conocimiento",
       title: "La innovación se vuelve transformación cuando mejora la vida de la gente.",
@@ -398,18 +399,10 @@ function ChapterSection({
     >
       <div className="chapter-opening">
         <div className="chapter-opening-inner">
-          <div className="chapter-folio">
-            <span>Capítulo {chapter.number}</span>
-            <span>Balance {balanceData.year}</span>
-          </div>
-          <div className="chapter-opening-main">
-            <div className="chapter-opening-media">
-              <StoryImage
-                block={chapter.blocks[0]}
-                placeholderImage={chapter.placeholderImage}
-                bannerImage={chapter.bannerImage}
-                blockIndex={0}
-              />
+          <div className="chapter-opening-text">
+            <div className="chapter-folio">
+              <span>Capítulo {chapter.number}</span>
+              <span>Balance {balanceData.year}</span>
             </div>
             <div className="chapter-masthead">
               <div>
@@ -417,21 +410,29 @@ function ChapterSection({
                 <h2>{chapter.name}</h2>
               </div>
             </div>
-          </div>
-          <div className="chapter-deck">
-            <p className="chapter-title">{chapter.title}</p>
-            <div>
-              <p>{chapter.intro}</p>
-              <a href={`#${chapter.id}-historia`}>
-                Leer capítulo{" "}
-                {chapter.id === "efecto-ruta-n" ? (
-                  <img src="/assets/4922a.svg" alt="" />
-                ) : (
-                  <ArrowIcon />
-                )}
-              </a>
+            <div className="chapter-deck">
+              <p className="chapter-title">{chapter.title}</p>
+              <div>
+                <p>{chapter.intro}</p>
+                <a href={`#${chapter.id}-historia`}>
+                  Leer capítulo <ArrowIcon />
+                </a>
+              </div>
             </div>
           </div>
+          <figure
+            className="chapter-opening-media"
+            style={{ "--banner-focus": chapter.bannerFocus ?? "center" } as CSSProperties}
+          >
+            <img
+              src={chapter.bannerImage}
+              alt=""
+              width={1280}
+              height={720}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
         </div>
       </div>
 
