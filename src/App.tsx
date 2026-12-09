@@ -15,7 +15,7 @@ type Chapter = {
   bannerImage: string;
   bannerFocus?: string;
   placeholderImage: string;
-  theme: "aqua" | "lime" | "forest" | "black" | "yellow";
+  theme: "aqua" | "blue" | "lime" | "forest" | "black" | "yellow";
   lead: string;
   blocks: { text: string; image?: string; caption: string }[];
   stats: { value: string; label: string }[];
@@ -106,7 +106,7 @@ export const balanceData = {
         "Una red global pone conocimiento, cooperación y nuevas oportunidades al alcance de la ciudad y de América Latina.",
       bannerImage: "/images/chapters/red-global.webp",
       placeholderImage: "/assets/photo-placeholder-red-global.webp",
-      theme: "forest",
+      theme: "blue",
       lead: "Cada conexión puede abrir una puerta distinta: aprender, contrastar una idea, llevar un caso local más lejos.",
       blocks: [
         {
@@ -333,17 +333,15 @@ function AnimatedStatValue({ value }: { value: string }) {
 function StoryImage({
   block,
   placeholderImage,
+  bannerImage,
   blockIndex,
 }: {
   block: { text: string; image?: string; caption: string };
   placeholderImage: string;
+  bannerImage: string;
   blockIndex: number;
 }) {
-  const fallbackImages = [
-    placeholderImage,
-    "/assets/photo-placeholder.webp",
-    "/assets/photo-placeholder-inversion.webp",
-  ];
+  const fallbackImages = [placeholderImage, bannerImage];
   const image = block.image ?? fallbackImages[blockIndex % fallbackImages.length];
 
   return (
@@ -447,6 +445,7 @@ function ChapterSection({
                   <StoryImage
                     block={block}
                     placeholderImage={chapter.placeholderImage}
+                    bannerImage={chapter.bannerImage}
                     blockIndex={blockIndex}
                   />
                 </div>
@@ -481,6 +480,7 @@ function ChapterSection({
                     <StoryImage
                       block={block}
                       placeholderImage={chapter.placeholderImage}
+                      bannerImage={chapter.bannerImage}
                       blockIndex={blockIndex}
                     />
                   </div>

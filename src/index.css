@@ -461,25 +461,46 @@ main {
 
 .chapter {
   --chapter-surface: var(--rn-aqua);
+  --chapter-accent: var(--rn-identity);
   --chapter-ink: var(--rn-identity);
   --chapter-highlight: var(--rn-identity);
   --chapter-rule: var(--rn-line);
   scroll-margin-top: 0;
 }
 
+.chapter--aqua {
+  --chapter-surface: var(--rn-aqua);
+  --chapter-accent: #007c6b;
+}
+
 .chapter--lime {
   --chapter-surface: var(--rn-lime);
+  --chapter-accent: var(--rn-identity);
 }
 
 .chapter--forest {
   --chapter-surface: var(--rn-identity);
+  --chapter-accent: var(--rn-identity);
   --chapter-ink: var(--rn-white);
   --chapter-highlight: var(--rn-lime);
   --chapter-rule: var(--rn-line-inverse);
 }
 
+.chapter--blue {
+  --chapter-surface: var(--rn-action);
+  --chapter-accent: var(--rn-action);
+  --chapter-ink: var(--rn-white);
+  --chapter-highlight: var(--rn-white);
+  --chapter-rule: var(--rn-line-inverse);
+}
+
+.chapter--blue .chapter-deck a {
+  color: var(--rn-white);
+}
+
 .chapter--black {
   --chapter-surface: var(--rn-black);
+  --chapter-accent: var(--rn-black);
   --chapter-ink: var(--rn-white);
   --chapter-highlight: var(--rn-lime);
   --chapter-rule: var(--rn-line-inverse);
@@ -487,9 +508,11 @@ main {
 
 .chapter--yellow {
   --chapter-surface: var(--rn-yellow);
+  --chapter-accent: var(--rn-identity);
 }
 
 #futumed {
+  --chapter-accent: var(--rn-white);
   background-image:
     linear-gradient(var(--rn-futumed-overlay), var(--rn-futumed-overlay)),
     url("/assets/futumed-background.webp");
@@ -518,13 +541,14 @@ main {
 }
 
 #futumed .chapter-copy-folio {
-  border-color: currentColor;
+  border-bottom: 1px solid currentColor;
 }
 
 #futumed .chapter-stats {
   color: var(--rn-white);
   background: var(--rn-futumed-panel);
-  border-color: var(--rn-futumed-line);
+  border-top: 1px solid var(--rn-futumed-line);
+  border-bottom: 1px solid var(--rn-futumed-line);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -732,9 +756,14 @@ main {
 
 .chapter-media figcaption small,
 .story-block-media figcaption small {
+  color: var(--chapter-accent);
   font-size: 14px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+.chapter-body a {
+  color: var(--chapter-accent);
 }
 
 .chapter-copy {
@@ -747,7 +776,7 @@ main {
   gap: 14px;
   align-items: baseline;
   padding-bottom: 14px;
-  border-bottom: 1px solid var(--rn-identity);
+  border-bottom: 3px solid var(--chapter-surface);
   font-size: 14px;
 }
 
@@ -791,10 +820,18 @@ main {
 .chapter-text-block:first-child > p::first-letter {
   float: left;
   margin: 0.08em 0.08em 0 0;
-  color: var(--rn-action);
+  color: var(--chapter-accent);
   font-size: 4.4em;
   font-weight: 600;
   line-height: 0.7;
+}
+
+.chapter--lime .chapter-text-block:first-child > p::first-letter,
+.chapter--yellow .chapter-text-block:first-child > p::first-letter {
+  margin-right: 0.12em;
+  padding: 0.08em 0.14em;
+  color: var(--rn-identity);
+  background: var(--chapter-surface);
 }
 
 .story-block-media {
@@ -806,7 +843,7 @@ main {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   background: var(--rn-white);
-  border-top: 1px solid var(--rn-identity);
+  border-top: 4px solid var(--chapter-surface);
   border-bottom: 1px solid var(--rn-identity);
 }
 
@@ -825,7 +862,7 @@ main {
 
 .chapter-stats strong {
   display: block;
-  color: var(--rn-action);
+  color: var(--chapter-accent);
   font-size: clamp(26px, 6cqw, 40px);
   font-weight: 600;
   line-height: 0.95;
