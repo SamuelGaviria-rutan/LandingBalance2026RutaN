@@ -29,14 +29,14 @@ export const balanceData = {
     {
       id: "efecto-ruta-n",
       number: "01",
-      name: "El efecto Ruta N Medellín",
+      name: "El efecto Ruta\u00a0N Medellín",
       navLabel: "Efecto Ruta N",
       kicker: "Una ciudad que conecta conocimiento",
       title: "La innovación se vuelve transformación cuando mejora la vida de la gente.",
       intro:
         "Ruta N articula talento, empresas, academia y Estado para convertir las capacidades de Medellín en soluciones y oportunidades.",
-      bannerImage: "/assets/5be5f.png",
-      placeholderImage: "/assets/efecto-ruta-n-medellin.png",
+      bannerImage: "/images/chapters/efecto-ruta-n.webp",
+      placeholderImage: "/assets/efecto-ruta-n-medellin.webp",
       theme: "lime",
       lead: "El efecto Ruta N se reconoce en una ciudad que aprendió a trabajar en red.",
       blocks: [
@@ -69,7 +69,7 @@ export const balanceData = {
       intro:
         "FutuMed reúne a quienes viven los desafíos del territorio con quienes aportan conocimiento, tecnología y financiación para resolverlos.",
       bannerImage: "/images/chapters/futumed.webp",
-      placeholderImage: "/assets/photo-placeholder-futumed.png",
+      placeholderImage: "/assets/photo-placeholder-futumed.webp",
       theme: "aqua",
       lead: "Medellín convierte sus desafíos en proyectos colaborativos que pueden probarse en condiciones reales.",
       blocks: [
@@ -105,7 +105,7 @@ export const balanceData = {
       intro:
         "Una red global pone conocimiento, cooperación y nuevas oportunidades al alcance de la ciudad y de América Latina.",
       bannerImage: "/images/chapters/red-global.webp",
-      placeholderImage: "/assets/photo-placeholder-red-global.png",
+      placeholderImage: "/assets/photo-placeholder-red-global.webp",
       theme: "forest",
       lead: "Cada conexión puede abrir una puerta distinta: aprender, contrastar una idea, llevar un caso local más lejos.",
       blocks: [
@@ -138,7 +138,7 @@ export const balanceData = {
       intro:
         "2026 fue el mejor año en la historia del capital de riesgo y del crecimiento de startups en Medellín.",
       bannerImage: "/images/chapters/empresas.webp",
-      placeholderImage: "/assets/photo-placeholder-empresas.png",
+      placeholderImage: "/assets/photo-placeholder-empresas.webp",
       theme: "black",
       lead: "El reto ahora es convertir el récord en regla y hacer del crecimiento una capacidad permanente de ciudad.",
       blocks: [
@@ -172,7 +172,7 @@ export const balanceData = {
       intro:
         "El Gen N aparece a cualquier edad: en quien aprende, emprende, investiga y pone su experiencia al servicio de una idea.",
       bannerImage: "/images/chapters/gen-n.webp",
-      placeholderImage: "/assets/photo-placeholder-gen-n.png",
+      placeholderImage: "/assets/photo-placeholder-gen-n.webp",
       theme: "yellow",
       lead: "La innovación empieza en el colegio, crece en los barrios y se renueva durante toda la vida.",
       blocks: [
@@ -212,7 +212,7 @@ export const balanceData = {
       intro:
         "Medellín fortalece las capacidades de su gente para que el conocimiento se traduzca en empleo, empresas y soluciones.",
       bannerImage: "/images/chapters/inversion.webp",
-      placeholderImage: "/assets/photo-placeholder-inversion.png",
+      placeholderImage: "/assets/photo-placeholder-inversion.webp",
       theme: "aqua",
       lead: "La inversión más valiosa es la que permanece en las personas y circula por el territorio.",
       blocks: [
@@ -333,18 +333,16 @@ function AnimatedStatValue({ value }: { value: string }) {
 function StoryImage({
   block,
   placeholderImage,
-  bannerImage,
   blockIndex,
 }: {
   block: { text: string; image?: string; caption: string };
   placeholderImage: string;
-  bannerImage: string;
   blockIndex: number;
 }) {
   const fallbackImages = [
     placeholderImage,
-    bannerImage,
-    "/assets/photo-placeholder.png",
+    "/assets/photo-placeholder.webp",
+    "/assets/photo-placeholder-inversion.webp",
   ];
   const image = block.image ?? fallbackImages[blockIndex % fallbackImages.length];
 
@@ -449,7 +447,6 @@ function ChapterSection({
                   <StoryImage
                     block={block}
                     placeholderImage={chapter.placeholderImage}
-                    bannerImage={chapter.bannerImage}
                     blockIndex={blockIndex}
                   />
                 </div>
@@ -484,7 +481,6 @@ function ChapterSection({
                     <StoryImage
                       block={block}
                       placeholderImage={chapter.placeholderImage}
-                      bannerImage={chapter.bannerImage}
                       blockIndex={blockIndex}
                     />
                   </div>

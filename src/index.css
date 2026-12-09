@@ -492,9 +492,14 @@ main {
 #futumed {
   background-image:
     linear-gradient(var(--rn-futumed-overlay), var(--rn-futumed-overlay)),
-    url("/assets/futumed-background.png");
+    url("/assets/futumed-background.webp");
   background-position: center;
   background-size: cover;
+}
+
+#futumed .chapter-opening {
+  color: var(--rn-white);
+  background: transparent;
 }
 
 .chapter-opening {
@@ -507,7 +512,7 @@ main {
   color: var(--rn-white);
   background-image:
     linear-gradient(var(--rn-futumed-overlay), var(--rn-futumed-overlay)),
-    url("/assets/futumed-background.png");
+    url("/assets/futumed-background.webp");
   background-position: center;
   background-size: cover;
 }
