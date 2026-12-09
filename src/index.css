@@ -464,6 +464,9 @@ main {
   --chapter-ink: var(--rn-identity);
   --chapter-highlight: var(--rn-identity);
   --chapter-rule: var(--rn-line);
+  --opening-media-width: 240px;
+  --opening-name-size: 64px;
+  --opening-statement-size: 44px;
   scroll-margin-top: 0;
 }
 
@@ -489,6 +492,42 @@ main {
   --chapter-surface: var(--rn-yellow);
 }
 
+#efecto-ruta-n {
+  --opening-media-width: 260px;
+  --opening-name-size: 68px;
+  --opening-statement-size: 42px;
+}
+
+#futumed {
+  --opening-media-width: 250px;
+  --opening-name-size: 72px;
+  --opening-statement-size: 46px;
+}
+
+#conexion-con-el-mundo {
+  --opening-media-width: 218px;
+  --opening-name-size: 56px;
+  --opening-statement-size: 40px;
+}
+
+#empresas-de-alto-impacto {
+  --opening-media-width: 228px;
+  --opening-name-size: 58px;
+  --opening-statement-size: 42px;
+}
+
+#gen-n {
+  --opening-media-width: 224px;
+  --opening-name-size: 60px;
+  --opening-statement-size: 42px;
+}
+
+#inversion-en-talento {
+  --opening-media-width: 242px;
+  --opening-name-size: 62px;
+  --opening-statement-size: 42px;
+}
+
 #futumed {
   background-image:
     linear-gradient(var(--rn-futumed-overlay), var(--rn-futumed-overlay)),
@@ -506,25 +545,6 @@ main {
 #futumed .chapter-opening {
   color: var(--rn-white);
   background: transparent;
-}
-
-#futumed .chapter-opening-inner {
-  margin: 0 0 -103px;
-}
-
-#futumed .chapter-deck {
-  height: 149px;
-  margin: 3px 0 139px;
-  column-gap: 100px;
-  row-gap: 90px;
-}
-
-#futumed .chapter-title {
-  margin: 0 0 189px;
-}
-
-#futumed .chapter-deck > div {
-  margin-bottom: 147px;
 }
 
 #futumed .chapter-body {
@@ -570,11 +590,11 @@ main {
   position: relative;
   width: 100%;
   max-width: var(--rn-max);
-  min-height: clamp(520px, 58svh, 650px);
   margin: 0 auto;
-  padding: 24px var(--rn-gutter) 32px;
+  padding: 24px var(--rn-gutter) 40px;
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto auto auto;
+  row-gap: clamp(26px, 3vw, 38px);
 }
 
 .chapter-folio {
@@ -590,24 +610,27 @@ main {
 
 .chapter-opening-main {
   min-width: 0;
-  padding-block: clamp(22px, 2.5vw, 32px);
+  padding-block: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(220px, 21vw, 290px);
+  grid-template-columns: minmax(0, 1fr) var(--opening-media-width);
   grid-template-areas: "masthead media";
   gap: clamp(36px, 5vw, 72px);
-  align-items: start;
-}
-
-.chapter-opening-main--background {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "masthead";
+  align-items: center;
 }
 
 .chapter-opening-media {
   grid-area: media;
-  width: 100%;
-  aspect-ratio: 4 / 3;
+  width: var(--opening-media-width);
+  aspect-ratio: 4 / 5;
+  justify-self: end;
   overflow: hidden;
+}
+
+.chapter-opening-media img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
 }
 
 .chapter-masthead {
@@ -625,7 +648,7 @@ main {
   max-width: 16ch;
   min-width: 0;
   margin: 20px 0 0;
-  font-size: clamp(46px, 5.2vw, 72px);
+  font-size: clamp(46px, 5.2vw, var(--opening-name-size));
   font-weight: 500;
   line-height: 0.96;
   letter-spacing: -0.04em;
@@ -643,7 +666,7 @@ main {
 .chapter-title {
   max-width: 880px;
   margin: 0;
-  font-size: clamp(28px, 3.4vw, 50px);
+  font-size: clamp(28px, 3.4vw, var(--opening-statement-size));
   font-weight: 400;
   line-height: 1.05;
   letter-spacing: -0.03em;
@@ -700,12 +723,16 @@ main {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 300ms ease-out;
+  transform: scale(1.015);
+  transition:
+    opacity 420ms ease-out,
+    transform 650ms ease-out;
 }
 
 .chapter-media-image:first-child,
 .chapter-media-image.is-active {
   opacity: 1;
+  transform: scale(1);
 }
 
 .chapter-media-image img,
@@ -1031,11 +1058,12 @@ main {
 
   .chapter-opening-inner {
     min-height: auto;
-    padding: 20px 20px 26px;
+    padding: 20px 20px 30px;
+    row-gap: 24px;
   }
 
   .chapter-opening-main {
-    padding-block: 22px 28px;
+    padding-block: 0;
     grid-template-columns: 1fr;
     grid-template-areas:
       "media"
@@ -1043,12 +1071,10 @@ main {
     gap: 24px;
   }
 
-  .chapter-opening-main--background {
-    grid-template-areas: "masthead";
-  }
-
   .chapter-opening-media {
-    aspect-ratio: 16 / 9;
+    width: min(72vw, var(--opening-media-width));
+    aspect-ratio: 4 / 5;
+    justify-self: start;
   }
 
   .year-numbers > div {
@@ -1061,7 +1087,7 @@ main {
 
   .chapter-masthead h2 {
     max-width: 18ch;
-    font-size: clamp(36px, 10.5vw, 48px);
+    font-size: clamp(36px, 10.5vw, min(48px, var(--opening-name-size)));
     line-height: 0.98;
   }
 

@@ -332,18 +332,25 @@ function AnimatedStatValue({ value }: { value: string }) {
 function StoryImage({
   block,
   placeholderImage,
+  bannerImage,
+  blockIndex,
 }: {
   block: { text: string; image?: string; caption: string };
   placeholderImage: string;
+  bannerImage: string;
+  blockIndex: number;
 }) {
-  if (block.image) {
-    return <img src={block.image} alt={block.caption} loading="lazy" />;
-  }
+  const fallbackImages = [
+    placeholderImage,
+    bannerImage,
+    "/assets/photo-placeholder.png",
+  ];
+  const image = block.image ?? fallbackImages[blockIndex % fallbackImages.length];
 
   return (
     <img
       className="story-image-placeholder"
-      src={placeholderImage}
+      src={image}
       alt={block.caption}
       loading="lazy"
     />
@@ -395,16 +402,15 @@ function ChapterSection({
             <span>Capítulo {chapter.number}</span>
             <span>Balance {balanceData.year}</span>
           </div>
-          <div
-            className={`chapter-opening-main ${
-              chapter.id === "futumed" ? "chapter-opening-main--background" : ""
-            }`}
-          >
-            {chapter.id !== "futumed" && (
-              <div className="chapter-opening-media">
-                <StoryImage block={chapter.blocks[0]} placeholderImage={chapter.placeholderImage} />
-              </div>
-            )}
+          <div className="chapter-opening-main">
+            <div className="chapter-opening-media">
+              <StoryImage
+                block={chapter.blocks[0]}
+                placeholderImage={chapter.placeholderImage}
+                bannerImage={chapter.bannerImage}
+                blockIndex={0}
+              />
+            </div>
             <div className="chapter-masthead">
               <div>
                 <p className="eyebrow">{chapter.kicker}</p>
@@ -413,7 +419,7 @@ function ChapterSection({
             </div>
           </div>
           <div className="chapter-deck">
-            <p className="chapter-title tracking-[-2px] mb-[-1px]">{chapter.title}</p>
+            <p className="chapter-title">{chapter.title}</p>
             <div>
               <p>{chapter.intro}</p>
               <a href={`#${chapter.id}-historia`}>
@@ -439,7 +445,12 @@ function ChapterSection({
                   aria-hidden={activeBlock !== blockIndex}
                   key={block.caption}
                 >
-                  <StoryImage block={block} placeholderImage={chapter.placeholderImage} />
+                  <StoryImage
+                    block={block}
+                    placeholderImage={chapter.placeholderImage}
+                    bannerImage={chapter.bannerImage}
+                    blockIndex={blockIndex}
+                  />
                 </div>
               ))}
             </div>
@@ -469,7 +480,12 @@ function ChapterSection({
               >
                 <figure className="story-block-media">
                   <div className="story-block-image">
-                    <StoryImage block={block} placeholderImage={chapter.placeholderImage} />
+                    <StoryImage
+                      block={block}
+                      placeholderImage={chapter.placeholderImage}
+                      bannerImage={chapter.bannerImage}
+                      blockIndex={blockIndex}
+                    />
                   </div>
                   <figcaption>
                     <span>{block.caption}</span>
