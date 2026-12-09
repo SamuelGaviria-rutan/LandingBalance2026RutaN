@@ -13,6 +13,7 @@ type Chapter = {
   title: string;
   intro: string;
   bannerImage: string;
+  placeholderImage: string;
   theme: "aqua" | "lime" | "forest" | "black" | "yellow";
   lead: string;
   blocks: { text: string; image?: string; caption: string }[];
@@ -34,6 +35,7 @@ export const balanceData = {
       intro:
         "Ruta N articula talento, empresas, academia y Estado para convertir las capacidades de Medellín en soluciones y oportunidades.",
       bannerImage: "/assets/5be5f.png",
+      placeholderImage: "/assets/efecto-ruta-n-medellin.png",
       theme: "lime",
       lead: "El efecto Ruta N se reconoce en una ciudad que aprendió a trabajar en red.",
       blocks: [
@@ -66,6 +68,7 @@ export const balanceData = {
       intro:
         "FutuMed reúne a quienes viven los desafíos del territorio con quienes aportan conocimiento, tecnología y financiación para resolverlos.",
       bannerImage: "/images/chapters/futumed.webp",
+      placeholderImage: "/assets/photo-placeholder-futumed.png",
       theme: "aqua",
       lead: "Medellín convierte sus desafíos en proyectos colaborativos que pueden probarse en condiciones reales.",
       blocks: [
@@ -101,6 +104,7 @@ export const balanceData = {
       intro:
         "Una red global pone conocimiento, cooperación y nuevas oportunidades al alcance de la ciudad y de América Latina.",
       bannerImage: "/images/chapters/red-global.webp",
+      placeholderImage: "/assets/photo-placeholder-red-global.png",
       theme: "forest",
       lead: "Cada conexión puede abrir una puerta distinta: aprender, contrastar una idea, llevar un caso local más lejos.",
       blocks: [
@@ -133,6 +137,7 @@ export const balanceData = {
       intro:
         "2026 fue el mejor año en la historia del capital de riesgo y del crecimiento de startups en Medellín.",
       bannerImage: "/images/chapters/empresas.webp",
+      placeholderImage: "/assets/photo-placeholder-empresas.png",
       theme: "black",
       lead: "El reto ahora es convertir el récord en regla y hacer del crecimiento una capacidad permanente de ciudad.",
       blocks: [
@@ -166,6 +171,7 @@ export const balanceData = {
       intro:
         "El Gen N aparece a cualquier edad: en quien aprende, emprende, investiga y pone su experiencia al servicio de una idea.",
       bannerImage: "/images/chapters/gen-n.webp",
+      placeholderImage: "/assets/photo-placeholder-gen-n.png",
       theme: "yellow",
       lead: "La innovación empieza en el colegio, crece en los barrios y se renueva durante toda la vida.",
       blocks: [
@@ -205,6 +211,7 @@ export const balanceData = {
       intro:
         "Medellín fortalece las capacidades de su gente para que el conocimiento se traduzca en empleo, empresas y soluciones.",
       bannerImage: "/images/chapters/inversion.webp",
+      placeholderImage: "/assets/photo-placeholder-inversion.png",
       theme: "aqua",
       lead: "La inversión más valiosa es la que permanece en las personas y circula por el territorio.",
       blocks: [
@@ -322,27 +329,33 @@ function AnimatedStatValue({ value }: { value: string }) {
   return <strong ref={ref}>{displayValue}</strong>;
 }
 
-function StoryImage({ block }: { block: { text: string; image?: string; caption: string } }) {
+function StoryImage({
+  block,
+  placeholderImage,
+}: {
+  block: { text: string; image?: string; caption: string };
+  placeholderImage: string;
+}) {
   if (block.image) {
     return <img src={block.image} alt={block.caption} loading="lazy" />;
   }
 
   return (
-    <div className="story-image-placeholder">
-      <strong>Foto pendiente</strong>
-      <span>{block.caption}</span>
-    </div>
+    <img
+      className="story-image-placeholder"
+      src={placeholderImage}
+      alt={block.caption}
+      loading="lazy"
+    />
   );
 }
 
 function ChapterSection({
   chapter,
   index,
-  nextChapter,
 }: {
   chapter: Chapter;
   index: number;
-  nextChapter?: Chapter;
 }) {
   const [activeBlock, setActiveBlock] = useState(0);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -382,25 +395,25 @@ function ChapterSection({
             <span>Capítulo {chapter.number}</span>
             <span>Balance {balanceData.year}</span>
           </div>
-          <img className="chapter-opening-portrait" src={chapter.bannerImage} alt="" />
-          <div className="chapter-masthead">
-            <div>
-              <p className="eyebrow">{chapter.kicker}</p>
-              <h2 className={chapter.name.length > 24 ? "is-long" : undefined}>
-                {chapter.id === "efecto-ruta-n" ? (
-                  <>
-                    El efecto
-                    <br />
-                    Ruta N Medellín.
-                  </>
-                ) : (
-                  chapter.name
-                )}
-              </h2>
+          <div
+            className={`chapter-opening-main ${
+              chapter.id === "futumed" ? "chapter-opening-main--background" : ""
+            }`}
+          >
+            {chapter.id !== "futumed" && (
+              <div className="chapter-opening-media">
+                <StoryImage block={chapter.blocks[0]} placeholderImage={chapter.placeholderImage} />
+              </div>
+            )}
+            <div className="chapter-masthead">
+              <div>
+                <p className="eyebrow">{chapter.kicker}</p>
+                <h2>{chapter.name}</h2>
+              </div>
             </div>
           </div>
           <div className="chapter-deck">
-            <p className="chapter-title">{chapter.title}</p>
+            <p className="chapter-title tracking-[-2px] mb-[-1px]">{chapter.title}</p>
             <div>
               <p>{chapter.intro}</p>
               <a href={`#${chapter.id}-historia`}>
@@ -426,7 +439,7 @@ function ChapterSection({
                   aria-hidden={activeBlock !== blockIndex}
                   key={block.caption}
                 >
-                  <StoryImage block={block} />
+                  <StoryImage block={block} placeholderImage={chapter.placeholderImage} />
                 </div>
               ))}
             </div>
@@ -456,7 +469,7 @@ function ChapterSection({
               >
                 <figure className="story-block-media">
                   <div className="story-block-image">
-                    <StoryImage block={block} />
+                    <StoryImage block={block} placeholderImage={chapter.placeholderImage} />
                   </div>
                   <figcaption>
                     <span>{block.caption}</span>
@@ -489,16 +502,6 @@ function ChapterSection({
             </figure>
           )}
 
-          {nextChapter && (
-            <a
-              className="next-chapter"
-              href={`#${nextChapter.id}`}
-              aria-label={`Siguiente capítulo: ${nextChapter.name}`}
-            >
-              <span>Siguiente capítulo</span>
-              <ArrowIcon direction="right" />
-            </a>
-          )}
         </article>
       </div>
     </section>
@@ -606,22 +609,40 @@ export default function App() {
       <section className="opening" id="inicio">
         <div className="opening-frame">
           <div className="opening-main">
-            <div className="opening-title">
-              <p className="eyebrow">Balance 2026 · Rendición de cuentas</p>
-              <h1>
-                El efecto Ruta N <span>en Medellín</span>
-              </h1>
-              <a
-                className="opening-download"
-                href="/balance-ruta-n-2026.pdf"
-                download="Balance-Ruta-N-2026.pdf"
-                aria-label="Descargar Balance Ruta N 2026 en PDF"
-              >
-                <DownloadIcon />
-                <span>
-                  Descargar <strong>Balance 2026</strong>
-                </span>
-              </a>
+            <div className="opening-hero">
+              <div className="opening-title">
+                <p className="eyebrow">Balance 2026 · Rendición de cuentas</p>
+                <h1>
+                  El efecto <span className="opening-title-highlight">Ruta N</span>
+                  <br />
+                  <span className="opening-title-location">en Medellín</span>
+                </h1>
+                <a
+                  className="opening-download"
+                  href="/balance-ruta-n-2026.pdf"
+                  download="Balance-Ruta-N-2026.pdf"
+                  aria-label="Descargar Balance Ruta N 2026 en PDF"
+                >
+                  <DownloadIcon />
+                  <span>
+                    Descargar <strong>Balance 2026</strong>
+                  </span>
+                </a>
+              </div>
+              <div className="opening-actions">
+                <div className="opening-index" id="capitulos">
+                  <span className="index-label">Seis capítulos. Una ciudad.</span>
+                  <nav aria-label="Capítulos del balance">
+                    {balanceData.chapters.map((chapter) => (
+                      <a href={`#${chapter.id}`} key={chapter.id}>
+                        <span>{chapter.number}</span>
+                        <strong>{chapter.name}</strong>
+                        <small>{chapter.kicker}</small>
+                      </a>
+                    ))}
+                  </nav>
+                </div>
+              </div>
             </div>
             <div className="opening-statement">
               <span className="issue">Ruta N · Medellín</span>
@@ -630,18 +651,6 @@ export default function App() {
                 mejores oportunidades.
               </p>
             </div>
-          </div>
-          <div className="opening-index" id="capitulos">
-            <span className="index-label">Seis capítulos. Una ciudad.</span>
-            <nav aria-label="Capítulos del balance">
-              {balanceData.chapters.map((chapter) => (
-                <a href={`#${chapter.id}`} key={chapter.id}>
-                  <span>{chapter.number}</span>
-                  <strong>{chapter.name}</strong>
-                  <small>{chapter.kicker}</small>
-                </a>
-              ))}
-            </nav>
           </div>
         </div>
       </section>
@@ -694,7 +703,6 @@ export default function App() {
         <ChapterSection
           chapter={chapter}
           index={index}
-          nextChapter={balanceData.chapters[index + 1]}
           key={chapter.id}
         />
       ))}
